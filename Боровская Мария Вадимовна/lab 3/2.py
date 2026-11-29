@@ -7,15 +7,14 @@ DEFAULT_PRODUCTS = [
     {"name": "Monitor", "price": 27990, "discount": 25},
 ]
 
-
-def enrich_products(products: list) -> list:
+def enrich_products(products: list):
     """
     Добавляет поле final_price к каждому товару
 
     :param products: список словарей с товарами
     :return: новый список словарей с добавленным полем final_price
     """
-    
+    # **p распаковывает словарь (создает копию), чтобы не менять оригинал.
     add_final = lambda p: {
         **p,
         "final_price": round(p["price"] * (100 - p["discount"]) / 100, 2)
@@ -23,9 +22,10 @@ def enrich_products(products: list) -> list:
     return list(map(add_final, products))
 
 
-def merge_sort(items: list) -> list:
+def merge_sort(items: list):
     """
-    Сортирует список словарей 
+    Сортирует список словарей
+
     :param items: список словарей для сортировки
     :return: новый отсортированный список
     """
@@ -39,7 +39,7 @@ def merge_sort(items: list) -> list:
     return merge(left_half, right_half)
 
 
-def merge(left: list, right: list) -> list:
+def merge(left: list, right: list):
     """
     Сливает два отсортированных списка в один
 
@@ -64,40 +64,28 @@ def merge(left: list, right: list) -> list:
 
 
 if __name__ == "__main__":
-    print("Введите товары в формате: Название Цена Скидка (через пробел).")
-    print("Для завершения ввода оставьте строку пустой и нажмите Enter.")
-
     user_products = []
     while True:
-        raw = input("Товар: ").strip()
+        raw = input("Товар (Название Цена Скидка) или enter для завершения: ").strip()
         if not raw:
             break
         try:
             name, price_str, discount_str = raw.rsplit(maxsplit=2)
-            price = float(price_str)
-            discount = float(discount_str)
-            user_products.append({"name": name, "price": price, "discount": discount})
+            user_products.append({
+                "name": name,
+                "price": float(price_str),
+                "discount": float(discount_str)
+            })
         except ValueError:
-            print("Ошибка формата. Введите: Название Цена Скидка")
+            print("Не пошло. Введите: Название Цена Скидка")
 
     if not user_products:
-        print("\nВы ничего не ввели. Используем товары по умолчанию.")
         products = DEFAULT_PRODUCTS
     else:
         products = user_products
 
-    print("\nИсходный список:")
-    for item in products:
-        print(item)
-
     enriched = enrich_products(products)
-
-    print("\nИтоговый список (до сортировки):")
-    for item in enriched:
-        print(item)
+    print(enriched)
 
     sorted_items = merge_sort(enriched)
-
-    print("\nОтсортированный список (по возрастанию final_price):")
-    for item in sorted_items:
-        print(item)
+    print(sorted_items)
