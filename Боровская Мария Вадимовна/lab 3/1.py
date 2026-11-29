@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 
+PROMPT_MESSAGE = "введи целые числа через пробел: "
 
-def classify_number(number: int) -> str:
+
+def classify_number(number: int):
     """
     Классифицирует число с помощью лямбда-функции
 
-    :param number
-    :return: Строка с описанием числа
+    :param number: целое число для классификации
+    :return: строка с описанием числа ("positive even", "positive odd", "negative" или "zero")
     """
     classify = lambda n: (
         "zero" if n == 0
@@ -17,16 +19,16 @@ def classify_number(number: int) -> str:
     return classify(number)
 
 
-def main() -> None:
+def main():
     """
     Запрашивает числа у пользователя и выводит результат
 
     :return: None
     """
-    raw_str = input("Введите целые числа через пробел: ").strip()
+    raw_str = input(PROMPT_MESSAGE).strip()
 
     if not raw_str:
-        print("Пусто. Не получилось((")
+        print("пусто. не получилось((")
         return
 
     numbers = []
@@ -34,14 +36,20 @@ def main() -> None:
         try:
             numbers.append(int(token))
         except ValueError:
-            pass
+            print(f"ошибка: '{token}' не является целым числом. пропущено.")
 
     if not numbers:
-        print("Нет ни одного корректного числа. Не получилось((")
+        print("нет ни одного корректного числа. не получилось((")
         return
 
     for num in numbers:
         print(f"  {num:>4} — {classify_number(num)}")
 
 
-main()
+if __name__ == "__main__":
+    print("запуск программы...")
+    main()
+
+    print("\n вот так все будет:")
+    for n in (10, -5, 0, 7):
+        print(f"  {n:>4} — {classify_number(n)}")
