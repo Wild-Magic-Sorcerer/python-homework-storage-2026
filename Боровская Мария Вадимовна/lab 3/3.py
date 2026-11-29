@@ -3,7 +3,7 @@
 import random
 
 
-def generate_numbers() -> list:
+def generate_numbers():
     """
     Генерирует список из 20 случайных целых чисел
 
@@ -21,7 +21,7 @@ if __name__ == "__main__":
         lambda x: x % 3 == 0 and x % 9 != 0 and abs(x) > 20,
         numbers,
     ))
-
-    print(div_3_not_9, len(div_3_not_9))
-    print(abs_gt_20, len(abs_gt_20))
-    print(both, len(both))
+    
+    print(f"1. Делятся на 3, но не на 9: {div_3_not_9}. Длина: {len(div_3_not_9)}")
+    print(f"2. Модуль больше 20: {abs_gt_20}. Длина: {len(abs_gt_20)}")
+    print(f"3. Оба условия: {both}. Длина: {len(both)}")
