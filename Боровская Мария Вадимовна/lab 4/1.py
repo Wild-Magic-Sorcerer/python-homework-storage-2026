@@ -298,7 +298,7 @@ if __name__ == "__main__":
         print(f"ошибка ёмкости: {oshibka}")
 
     print("полиморфизм")
-    for transport in [avtobus, gruzovik, taksi]:
+    for transport in (avtobus, gruzovik, taksi):
         print(transport.__str__())
         if transport.is_fast():
             print("ура быстрый!")
