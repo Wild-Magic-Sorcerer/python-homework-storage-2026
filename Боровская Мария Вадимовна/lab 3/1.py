@@ -19,37 +19,21 @@ def classify_number(number: int):
     return classify(number)
 
 
-def main():
-    """
-    Запрашивает числа у пользователя и выводит результат
-
-    :return: None
-    """
+if __name__ == "__main__":
     raw_str = input(PROMPT_MESSAGE).strip()
 
     if not raw_str:
         print("пусто. не получилось((")
-        return
+    else:
+        numbers = []
+        for token in raw_str.split():
+            try:
+                numbers.append(int(token))
+            except ValueError:
+                print(f"ошибка: '{token}' не является целым числом. пропущено.")
 
-    numbers = []
-    for token in raw_str.split():
-        try:
-            numbers.append(int(token))
-        except ValueError:
-            print(f"ошибка: '{token}' не является целым числом. пропущено.")
-
-    if not numbers:
-        print("нет ни одного корректного числа. не получилось((")
-        return
-
-    for num in numbers:
-        print(f"  {num:>4} — {classify_number(num)}")
-
-
-if __name__ == "__main__":
-    print("запуск программы...")
-    main()
-
-    print("\n вот так все будет:")
-    for n in (10, -5, 0, 7):
-        print(f"  {n:>4} — {classify_number(n)}")
+        if not numbers:
+            print("нет ни одного корректного числа. не получилось((")
+        else:
+            for num in numbers:
+                print(f"{num:>4} — {classify_number(num)}")
