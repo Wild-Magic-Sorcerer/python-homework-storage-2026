@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
 import argparse
-import os
-import secrets
 import string
-import sys
-from pathlib import Path
-from typing import TextIO
+from secrets import randbelow
+
+MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 64
 
 
-def write_passwords(length: int, count: int, alphabet: str,
-                    stream: TextIO) -> None:
-    """Генерирует и записывает по одному паролю на строку.
+def generate_password(length: int, alphabet: str) -> str:
+    """Выбирает случайные символы для одного пароля.
 
-    :param length: Длина каждого пароля
-    :param count: Число паролей
+    :param length: Длина пароля
     :param alphabet: Разрешённые символы
-    :param stream: Терминал или открытый для записи файл
-    :return: Ничего не возвращает (None)
+    :return: Сгенерированный пароль
     """
-    for _ in range(count):
-        password = "".join(secrets.choice(alphabet) for _ in range(length))
-        print(password, file=stream)
+    password = ""
+    for _ in range(length):
+        index = randbelow(len(alphabet))
+        password += alphabet[index]
+    return password
 
 
 if __name__ == "__main__":
@@ -29,11 +27,12 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, default=1, help="количество")
     parser.add_argument("--no-digits", action="store_true", help="без цифр")
     parser.add_argument("--no-special", action="store_true", help="без знаков")
-    parser.add_argument("--output", type=Path, help="сохранить в новый файл")
+    parser.add_argument("--output", help="сохранить в новый файл")
     args = parser.parse_args()
 
-    if not 8 <= args.length <= 64:
-        parser.error("Длина пароля должна быть от 8 до 64")
+    if not MIN_PASSWORD_LENGTH <= args.length <= MAX_PASSWORD_LENGTH:
+        parser.error(f"Длина пароля должна быть от {MIN_PASSWORD_LENGTH} "
+                     f"до {MAX_PASSWORD_LENGTH}")
     if args.count <= 0:
         parser.error("Количество паролей должно быть положительным")
     alphabet = string.ascii_letters
@@ -44,14 +43,16 @@ if __name__ == "__main__":
     if not alphabet:
         parser.error("Для генерации не осталось разрешённых символов")
 
+    passwords = (generate_password(args.length, alphabet)
+                 for _ in range(args.count))
     if args.output is None:
-        write_passwords(args.length, args.count, alphabet, sys.stdout)
+        for password in passwords:
+            print(password)
     else:
         try:
-            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
-            descriptor = os.open(args.output, flags, 0o600)
-            with os.fdopen(descriptor, "w", encoding="utf-8") as target:
-                write_passwords(args.length, args.count, alphabet, target)
+            with open(args.output, "x", encoding="utf-8") as target:
+                for password in passwords:
+                    print(password, file=target)
         except FileExistsError:
             parser.error("Файл для паролей уже существует")
         except OSError as error:
