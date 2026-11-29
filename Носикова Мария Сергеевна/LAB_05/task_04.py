@@ -4,24 +4,6 @@ import argparse
 import sys
 import os
 
-def parse_args():
-    """
-    Разбирает аргументы командной строки.
-
-    :return: Объект с разобранными аргументами.
-    """
-    parser = argparse.ArgumentParser(
-        prog='file_copier',
-        description='Утилита для копирования файлов с возможностью замены текста и добавления подвала.',
-        epilog='Будьте внимательны при указании путей к файлам!'
-    )
-    parser.add_argument('--input', type=str, required=True, help='Путь к входному файлу')
-    parser.add_argument('--output', type=str, required=True, help='Путь к выходному файлу')
-    parser.add_argument('--replace', type=str, default=None, help='Замена текста в формате OLD=NEW (заменяет все вхождения OLD на NEW)')
-    parser.add_argument('--append-footer', type=str, default=None, help='Строка, которая будет добавлена в конец выходного файла')
-    parser.add_argument('--overwrite', action='store_true', help='Разрешить перезапись существующего выходного файла')
-    return parser.parse_args()
-
 
 def parse_replace(replace_str):
     """
@@ -41,7 +23,17 @@ def parse_replace(replace_str):
     
 
 if __name__ == '__main__':
-    args = parse_args()
+    parser = argparse.ArgumentParser(
+        prog='task_04',
+        description='Утилита для копирования файлов с возможностью замены текста и добавления подвала.',
+        epilog='Будьте внимательны при указании путей к файлам!'
+    )
+    parser.add_argument('--input', type=str, required=True, help='Путь к входному файлу')
+    parser.add_argument('--output', type=str, required=True, help='Путь к выходному файлу')
+    parser.add_argument('--replace', type=str, default=None, help='Замена текста в формате OLD=NEW (заменяет все вхождения OLD на NEW)')
+    parser.add_argument('--append-footer', type=str, default=None, help='Строка, которая будет добавлена в конец выходного файла')
+    parser.add_argument('--overwrite', action='store_true', help='Разрешить перезапись существующего выходного файла')
+    args = parser.parse_args()
 
     if not os.path.exists(args.input):
         print(f"Ошибка! Входной файл '{args.input}' не существует.")
