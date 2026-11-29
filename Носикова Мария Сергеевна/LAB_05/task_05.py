@@ -6,25 +6,7 @@ import random
 import string
 
 MIN_LENGTH = 8
-MAX_LENGTH = 64
-
-def parse_args():
-    """
-    Разбирает аргументы командной строки.
-
-    :return: Объект с разобранными аргументами.
-    """
-    parser = argparse.ArgumentParser(
-        prog='password_generator',
-        description='Утилита для генерации случайных паролей.',
-        epilog='Используйте надежные пароли и не забывайте их!'
-    )
-    parser.add_argument('length', type=int, help='Длина пароля (от 8 до 64 символов)')
-    parser.add_argument('count', type=int, help='Количество паролей для генерации')
-    parser.add_argument('--no-digits', action='store_true', help='Исключить цифры из пароля')
-    parser.add_argument('--no-special', action='store_true', help='Исключить специальные символы из пароля')
-    parser.add_argument('-f', '--file', type=str, default=None, help='Файл для сохранения сгенерированных паролей')
-    return parser.parse_args()
+MAX_LENGTH = 64  
 
 
 def generate_passwords(length, count, no_digits, no_special):
@@ -67,7 +49,17 @@ def save_to_file(filename, passwords):
 
 
 if __name__ == '__main__':
-    args = parse_args()
+    parser = argparse.ArgumentParser(
+        prog='task_05',
+        description='Утилита для генерации случайных паролей.',
+        epilog='Используйте надежные пароли и не забывайте их!'
+    )
+    parser.add_argument('length', type=int, help='Длина пароля (от 8 до 64 символов)')
+    parser.add_argument('count', type=int, help='Количество паролей для генерации')
+    parser.add_argument('--no-digits', action='store_true', help='Исключить цифры из пароля')
+    parser.add_argument('--no-special', action='store_true', help='Исключить специальные символы из пароля')
+    parser.add_argument('-f', '--file', type=str, default=None, help='Файл для сохранения сгенерированных паролей')
+    args = parser.parse_args()
 
     if not (MIN_LENGTH <= args.length <= MAX_LENGTH):
         print(f"Ошибка! Длина пароля должна быть в диапазоне от {MIN_LENGTH} до {MAX_LENGTH}.")
