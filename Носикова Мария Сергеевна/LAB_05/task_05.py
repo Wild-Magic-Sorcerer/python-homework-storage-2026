@@ -17,7 +17,7 @@ def generate_passwords(length, count, no_digits, no_special):
     :param count: Количество паролей.
     :param no_digits: Флаг исключения цифр.
     :param no_special: Флаг исключения специальных символов.
-    :return: Кортеж сгенерированных паролей.
+    :return: Список сгенерированных паролей.
     """
     pool = string.ascii_letters
     if not no_digits:
@@ -29,7 +29,7 @@ def generate_passwords(length, count, no_digits, no_special):
     for _ in range(count):
         password = ''.join(random.choice(pool) for _ in range(length))
         passwords.append(password)
-    return tuple(passwords)
+    return passwords
 
 
 def save_to_file(filename, passwords):
@@ -37,7 +37,7 @@ def save_to_file(filename, passwords):
     Сохраняет кортеж паролей в файл.
 
     :param filename: Имя файла.
-    :param passwords: Кортеж паролей.
+    :param passwords: Список паролей.
     """
     try:
         with open(filename, 'w', encoding='utf-8') as f:
