@@ -13,7 +13,6 @@ def process_words(words: list) -> None:
     :param words: список строк (слов) для обработки
     :return: None
     """
-    # 1. Оставляем только слова длиной не менее MIN_WORD_LENGTH
     filtered = list(filter(lambda w: len(w) >= MIN_WORD_LENGTH, words))
     print(f"После filter: {filtered}")
 
@@ -21,19 +20,15 @@ def process_words(words: list) -> None:
         print("Нет слов, подходящих под условие.")
         return
 
-    # 2. Преобразуем каждое слово в словарь (вместо кортежа)
-    # Ключи "word" и "length" делают код понятнее
     words_info = list(map(lambda w: {"word": w, "length": len(w)}, filtered))
     print(f"После map: {words_info}")
 
-    # 3. Находим слово с максимальной длиной
     longest = reduce(
         lambda a, b: a if a["length"] >= b["length"] else b,
         words_info,
     )
     print(f"Самое длинное слово: '{longest['word']}' ({longest['length']} букв)")
 
-    # 4. Считаем суммарное количество букв
     total_letters = reduce(lambda acc, info: acc + info["length"], words_info, 0)
     print(f"Суммарное количество букв: {total_letters}")
 
