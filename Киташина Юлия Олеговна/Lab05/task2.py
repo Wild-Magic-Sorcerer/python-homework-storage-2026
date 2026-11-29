@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 import argparse
-from io import SEEK_END
-from pathlib import Path
 
 
 def calculate(x: float, y: float, operation: str) -> float:
@@ -12,33 +10,34 @@ def calculate(x: float, y: float, operation: str) -> float:
     :param operation: Операция add, sub, mul или div
     :return: Результат вычисления
     """
-    if operation == "add":
-        return x + y
-    if operation == "sub":
-        return x - y
-    if operation == "mul":
-        return x * y
-    if operation == "div":
-        if y == 0:
-            raise ValueError("Делить на ноль нельзя")
-        return x / y
-    raise ValueError("Неизвестная операция")
+    match operation:
+        case "add":
+            return x + y
+        case "sub":
+            return x - y
+        case "mul":
+            return x * y
+        case "div":
+            if y == 0:
+                raise ValueError("Делить на ноль нельзя")
+            return x / y
+        case _:
+            raise ValueError("Неизвестная операция")
 
 
-def append_result(path: Path, result: str) -> None:
+def append_result(path: str, result: str) -> None:
     """Добавляет одну строку в историю вычислений.
 
     :param path: Путь к файлу истории
     :param result: Результат с заданной точностью
     :return: Ничего не возвращает (None)
     """
-    with path.open("a+b") as history:
-        separator = b""
-        if history.tell() > 0:
-            history.seek(-1, SEEK_END)
-            if history.read(1) not in (b"\n", b"\r"):
-                separator = b"\n"
-        history.write(separator + result.encode("utf-8") + b"\n")
+    with open(path, "a+", encoding="utf-8") as history:
+        history.seek(0)
+        previous = history.read()
+        if previous and not previous.endswith("\n"):
+            history.write("\n")
+        print(result, file=history)
 
 
 if __name__ == "__main__":
@@ -47,7 +46,7 @@ if __name__ == "__main__":
     parser.add_argument("y", type=float, help="второе число")
     parser.add_argument("--operation", choices=("add", "sub", "mul", "div"))
     parser.add_argument("--precision", type=int, help="знаки после запятой")
-    parser.add_argument("--output", type=Path, help="файл истории")
+    parser.add_argument("--output", help="файл истории")
     args = parser.parse_args()
 
     if args.precision is not None and args.precision < 0:
@@ -65,6 +64,6 @@ if __name__ == "__main__":
         if args.output is not None:
             try:
                 append_result(args.output, line)
-            except OSError as error:
+            except (OSError, UnicodeError) as error:
                 parser.error(f"Не удалось записать историю: {error}")
         print(line)
