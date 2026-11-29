@@ -2,49 +2,49 @@
 
 from functools import reduce
 
+MIN_WORD_LENGTH = 7
+PROMPT_MESSAGE = "Введите слова через пробел: "
+
 
 def process_words(words: list) -> None:
     """
     Обрабатывает список слов с помощью filter, map и reduce
 
-    :param words
+    :param words: список строк (слов) для обработки
     :return: None
     """
-    filtered = list(filter(lambda w: len(w) >= 7, words))
+    # 1. Оставляем только слова длиной не менее MIN_WORD_LENGTH
+    filtered = list(filter(lambda w: len(w) >= MIN_WORD_LENGTH, words))
     print(f"После filter: {filtered}")
 
     if not filtered:
         print("Нет слов, подходящих под условие.")
         return
 
-    pairs = list(map(lambda w: (w, len(w)), filtered))
-    print(f"После map: {pairs}")
+    # 2. Преобразуем каждое слово в словарь (вместо кортежа)
+    # Ключи "word" и "length" делают код понятнее
+    words_info = list(map(lambda w: {"word": w, "length": len(w)}, filtered))
+    print(f"После map: {words_info}")
 
+    # 3. Находим слово с максимальной длиной
     longest = reduce(
-        lambda a, b: a if a[1] >= b[1] else b,
-        pairs,
+        lambda a, b: a if a["length"] >= b["length"] else b,
+        words_info,
     )
-    print(f"Самое длинное слово: '{longest[0]}' ({longest[1]} букв)")
+    print(f"Самое длинное слово: '{longest['word']}' ({longest['length']} букв)")
 
-    total_letters = reduce(lambda acc, w: acc + len(w), filtered, 0)
+    # 4. Считаем суммарное количество букв
+    total_letters = reduce(lambda acc, info: acc + info["length"], words_info, 0)
     print(f"Суммарное количество букв: {total_letters}")
 
 
-def main() -> None:
-    """
-    Запрашивает слова у пользователя и вызывает обработчик
-
-    :return: None
-    """
-    raw_str = input("Введите слова через пробел: ").strip()
+if __name__ == "__main__":
+    raw_str = input(PROMPT_MESSAGE).strip()
 
     if not raw_str:
         print("Пусто. Не получилось((")
-        return
-
-    words = raw_str.split()
-    print(f"Исходный список: {words}")
-    process_words(words)
-
-
-main()
+    else:
+        words = raw_str.split()
+        print(f"Исходный список: {words}")
+        process_words(words)
+        
