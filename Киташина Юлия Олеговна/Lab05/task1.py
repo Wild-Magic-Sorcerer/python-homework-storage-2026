@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 import argparse
 
+MIN_AGE = 0
+MAX_AGE = 120
+
 
 def read_age(text: str) -> int:
     """Проверяет возраст, переданный в командной строке.
 
     :param text: Значение аргумента --age
-    :return: Целое число от 0 до 120
+    :return: Возраст в допустимых границах
     """
-    message = "Возраст должен быть целым числом от 0 до 120"
+    message = f"Возраст должен быть целым числом от {MIN_AGE} до {MAX_AGE}"
     try:
         age = int(text)
     except ValueError:
         raise argparse.ArgumentTypeError(message) from None
-    if not 0 <= age <= 120:
+    if not MIN_AGE <= age <= MAX_AGE:
         raise argparse.ArgumentTypeError(message)
     return age
 
@@ -21,7 +24,8 @@ def read_age(text: str) -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Вывести имя и возраст.")
     parser.add_argument("name", help="имя пользователя")
-    parser.add_argument("--age", type=read_age, help="возраст от 0 до 120")
+    parser.add_argument("--age", type=read_age,
+                        help=f"возраст от {MIN_AGE} до {MAX_AGE}")
     parser.add_argument("--greet", action="store_true", help="приветствие")
     args = parser.parse_args()
 
