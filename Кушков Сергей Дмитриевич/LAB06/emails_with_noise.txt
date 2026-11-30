@@ -1,0 +1,15 @@
+user123@example.com — ID: 84920, статус: активен, дата: 12.03.2025
+anna.smirnova@mail.ru | тел: +7 (921) 555-01-99 | случайный_текст_991
+test_account+spam@gmail.com ### мусорные символы %^&*()_+
+ivanov.p@yandex.ru; отдел продаж; кабинет 402; примечание: нет данных
+support@company-domain.org [2026-11-28 18:20:01] ERROR_CODE_404_DUMMY
+elena_kuznetsova88@bk.ru / возраст: 34 / город: СПб / хэш: a9f8e7d6c5
+sales.dept@shop-online.net -- заказ №102938, сумма: 4500 руб., отмена
+dmitry.volkov@inbox.ru (резервный контакт) ~~~ qwertyuiopasdfghjkl
+info@service-pro.com :: логин: d_volkov :: сессия_истекла_000
+maria.popova2026@rambler.ru <> теги_мусор <div>test</div> 12345
+alexey.sokolov@tech-hub.io | IP: 192.168.1.45 | браузер: Chrome/120.0
+noreply@notifications.biz === системное уведомление [не отвечать] ===
+olga.morozova@list.ru, баланс: -150.50, валюта: RUB, код_ошибки_99
+dev.null@sandbox-test.org // комментарий: строка для проверки парсера
+katya.lebedeva95@yahoo.com ??? случайный набор букв zxcvbnm123456
