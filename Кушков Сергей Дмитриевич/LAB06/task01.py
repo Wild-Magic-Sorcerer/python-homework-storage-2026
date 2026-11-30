@@ -39,7 +39,7 @@ if __name__ == "__main__":
 
     try:
         with open(file_val, "r", encoding="utf-8") as f:
-            f.read()
+            pass
     except FileNotFoundError as err:
         print(f"{err}: Такого файла не существует!")
         exit(INTERRUPTED_ERROR)
