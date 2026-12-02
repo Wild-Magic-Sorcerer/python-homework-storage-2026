@@ -4,6 +4,11 @@ import math
 
 
 def read_positive(prompt):
+    """
+    запрашивает положительное число
+    :param prompt: приглашение для ввода
+    :return: положительное число с плавающей точкой
+    """
     while True:
         try:
             value = float(input(prompt))
