@@ -6,6 +6,11 @@ SHIFR = {i + 1: letter for i, letter in enumerate(LETTERS)}
 
 
 def encode_text(text):
+    """
+    шифрует текст: буквы заменяются на числа
+    :param text: исходный текст
+    :return: строка чисел, разделённых пробелом, слова через _
+    """
     result = []
     for word in text.lower().split():
         clean_word = word.strip(".,!?;:")
@@ -20,6 +25,11 @@ def encode_text(text):
 
 
 def decode_text(text):
+    """
+    расшифровывает текст: числа заменяются на буквы
+    :param text: строка чисел и разделителей
+    :return: расшифрованный текст
+    """
     result = []
     for token in text.split():
         if token.isdigit():
