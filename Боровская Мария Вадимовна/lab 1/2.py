@@ -4,6 +4,11 @@ COURSES = ("Математика", "Физика", "Программирован
 
 
 def read_grade(course):
+     """
+    запрашивает у пользователя оценку по курсу
+    :param course: название курса
+    :return: целая оценка от 3 до 5
+    """
     while True:
         try:
             grade_str = input(f"  {course}: ")
