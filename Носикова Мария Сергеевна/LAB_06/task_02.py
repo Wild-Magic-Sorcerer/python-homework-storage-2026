@@ -2,7 +2,6 @@
 
 import argparse
 import re
-import sys
 
 
 def extract_lines_matching_word_from_file(input_path, search_word):
@@ -12,14 +11,13 @@ def extract_lines_matching_word_from_file(input_path, search_word):
     :param input_path: Путь к входному файлу.
     :param search_word: Слово для поиска.
     :return: Список найденных строк.
-    :raises SystemExit: Если файл не найден.
     """
     try:
         with open(input_path, 'r', encoding='utf-8') as file:
             lines = file.read().splitlines()
     except FileNotFoundError:
         print(f"Ошибка: файл '{input_path}' не найден.")
-        sys.exit(1)
+        return []
 
     pattern = re.compile(re.escape(search_word), re.IGNORECASE)
     matching_lines = [line for line in lines if pattern.search(line)]
@@ -33,7 +31,7 @@ def write_matching_lines_to_output(lines, output_path):
 
     :param lines: Список строк для записи.
     :param output_path: Путь к выходному файлу.
-    :raises SystemExit: При ошибке записи.
+    :raises OSError: При ошибке записи.
     """
     try:
         with open(output_path, 'w', encoding='utf-8') as file:
@@ -41,7 +39,6 @@ def write_matching_lines_to_output(lines, output_path):
                 file.write(line + '\n')
     except OSError as error:
         print(f"Ошибка записи в файл '{output_path}': {error}")
-        sys.exit(1)
 
 
 if __name__ == '__main__':
@@ -53,7 +50,7 @@ if __name__ == '__main__':
 
     parser.add_argument('word', type=str, help='Слово для поиска')
     parser.add_argument('--input-file', type=str, default='input.txt', help='Путь к входному файлу (по умолчанию input.txt)')
-    parser.add_argument('--output-file', type=str, default=None, help='Путь к выходному файлу')
+    parser.add_argument('--output-file', type=str, help='Путь к выходному файлу')
 
     args = parser.parse_args()
 
@@ -61,13 +58,12 @@ if __name__ == '__main__':
 
     if not found_lines:
         print(f"Строки, содержащие слово '{args.word}', не найдены.")
-        sys.exit(0)
-
-    if args.output_file is not None:
-        write_matching_lines_to_output(found_lines, args.output_file)
-        print(f"Результаты записаны в файл: {args.output_file}")
     else:
-        for line in found_lines:
-            print(line)
+        if args.output_file:
+            write_matching_lines_to_output(found_lines, args.output_file)
+            print(f"Результаты записаны в файл: {args.output_file}")
+        else:
+            for line in found_lines:
+                print(line)
 
-    print(f"Найдено строк: {len(found_lines)}")
+        print(f"Найдено строк: {len(found_lines)}")
