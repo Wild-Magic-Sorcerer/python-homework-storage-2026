@@ -2,7 +2,6 @@
 
 import argparse
 import re
-import sys
 
 
 def read_lines(path):
@@ -18,7 +17,7 @@ def read_lines(path):
             return f.readlines()
     except FileNotFoundError:
         print(f"не удалось открыть файл: {path}")
-        sys.exit(1)
+        exit(1)
 
 
 def search_lines(lines, word):
@@ -66,3 +65,4 @@ if __name__ == '__main__':
             print(line)
 
     print(f"найдено строк: {len(found)}")
+    
