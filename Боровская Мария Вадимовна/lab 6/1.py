@@ -2,7 +2,6 @@
 
 import argparse
 import re
-import sys
 
 EMAIL_PATTERN = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
 
@@ -20,7 +19,7 @@ def read_text(path):
             return f.read()
     except FileNotFoundError:
         print(f"не удалось открыть файл: {path}")
-        sys.exit(1)
+        exit(1)
 
 
 def extract_emails(text):
@@ -61,3 +60,4 @@ if __name__ == '__main__':
             print(email)
 
     print(f"найдено: {len(emails)}")
+    
