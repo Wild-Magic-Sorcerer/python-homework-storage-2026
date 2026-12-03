@@ -2,7 +2,6 @@
 
 import argparse
 import re
-import sys
 
 
 def read_text(path):
@@ -18,7 +17,7 @@ def read_text(path):
             return f.read()
     except FileNotFoundError:
         print(f"не удалось открыть файл: {path}")
-        sys.exit(1)
+        exit(1)
 
 
 def search_pattern(text, pattern):
@@ -34,7 +33,7 @@ def search_pattern(text, pattern):
         return re.findall(pattern, text)
     except re.error:
         print(f"некорректное регулярное выражение: {pattern}")
-        sys.exit(1)
+        exit(1)
 
 
 def write_result(path, items):
@@ -66,3 +65,4 @@ if __name__ == '__main__':
             print(match)
 
     print(f"количество совпадений: {len(matches)}")
+    
