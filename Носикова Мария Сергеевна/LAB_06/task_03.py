@@ -3,25 +3,29 @@
 import argparse
 import datetime
 import re
-import sys
 
-DATE_PATTERN=r'\d{4}-\d{2}-\d{2}'
+
+DATE_PATTERN = r'\d{4}-\d{2}-\d{2}'
 
 
 def validate_date_format(date_string):
     """
     Проверяет, соответствует ли строка формату даты YYYY-MM-DD и является ли она валидной.
 
+    Используется одна конструкция try/except для обеих проверок:
+    1. re.fullmatch() проверяет формат строки
+    2. datetime.strptime() проверяет, что дата реально существует
+
     :param date_string: Строка с датой.
     :return: True, если формат и значение валидны.
     """
-    if not re.fullmatch(DATE_PATTERN, date_string):
-        return False
     try:
-        datetime.datetime.strptime(date_string, '%Y-%m-%d')
-        return True
+        if re.fullmatch(DATE_PATTERN, date_string):
+            datetime.datetime.strptime(date_string, '%Y-%m-%d')
+            return True
     except ValueError:
-        return False
+        print('Не удалось проверить дату.')
+    return False
 
 
 def extract_lines_with_date_from_file(input_path, target_date):
@@ -31,14 +35,13 @@ def extract_lines_with_date_from_file(input_path, target_date):
     :param input_path: Путь к входному файлу.
     :param target_date: Искомая дата в формате YYYY-MM-DD.
     :return: Список найденных строк.
-    :raises SystemExit: Если файл не найден.
     """
     try:
         with open(input_path, 'r', encoding='utf-8') as file:
             lines = file.read().splitlines()
     except FileNotFoundError:
         print(f"Ошибка: файл '{input_path}' не найден.")
-        sys.exit(1)
+        return []
 
     pattern = re.compile(re.escape(target_date))
     matching_lines = [line for line in lines if pattern.search(line)]
@@ -52,7 +55,7 @@ def write_lines_to_output_file(lines, output_path):
 
     :param lines: Список строк для записи.
     :param output_path: Путь к выходному файлу.
-    :raises SystemExit: При ошибке записи.
+    :raises OSError: При ошибке записи.
     """
     try:
         with open(output_path, 'w', encoding='utf-8') as file:
@@ -60,7 +63,6 @@ def write_lines_to_output_file(lines, output_path):
                 file.write(line + '\n')
     except OSError as error:
         print(f"Ошибка записи в файл '{output_path}': {error}")
-        sys.exit(1)
 
 
 if __name__ == '__main__':
@@ -72,25 +74,23 @@ if __name__ == '__main__':
 
     parser.add_argument('input_file', type=str, help='Путь к входному лог-файлу')
     parser.add_argument('date', type=str, help='Дата для поиска в формате YYYY-MM-DD')
-    parser.add_argument('--output-file', type=str, default=None, help='Путь к выходному файлу')
+    parser.add_argument('--output-file', type=str, help='Путь к выходному файлу')
 
     args = parser.parse_args()
 
     if not validate_date_format(args.date):
         print(f"Ошибка: дата '{args.date}' указана в неверном формате. Используйте YYYY-MM-DD.")
-        sys.exit(2)
-
-    found_lines = extract_lines_with_date_from_file(args.input_file, args.date)
-
-    if not found_lines:
-        print(f"Строки с датой '{args.date}' не найдены.")
-        sys.exit(0)
-
-    if args.output_file is not None:
-        write_lines_to_output_file(found_lines, args.output_file)
-        print(f"Результаты записаны в файл: {args.output_file}")
     else:
-        for line in found_lines:
-            print(line)
+        found_lines = extract_lines_with_date_from_file(args.input_file, args.date)
 
-    print(f"Найдено строк: {len(found_lines)}")
+        if not found_lines:
+            print(f"Строки с датой '{args.date}' не найдены.")
+        else:
+            if args.output_file:
+                write_lines_to_output_file(found_lines, args.output_file)
+                print(f"Результаты записаны в файл: {args.output_file}")
+            else:
+                for line in found_lines:
+                    print(line)
+
+            print(f"Найдено строк: {len(found_lines)}")
