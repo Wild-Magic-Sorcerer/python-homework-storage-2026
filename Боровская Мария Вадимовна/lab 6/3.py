@@ -2,7 +2,6 @@
 
 import argparse
 import re
-import sys
 
 
 def read_lines(path):
@@ -18,7 +17,7 @@ def read_lines(path):
             return f.readlines()
     except FileNotFoundError:
         print(f"не удалось открыть файл: {path}")
-        sys.exit(1)
+        exit(1)
 
 
 def search_by_date(lines, date_str):
@@ -58,7 +57,7 @@ if __name__ == '__main__':
 
     if not re.search(r'^\d{4}-\d{2}-\d{2}$', args.date):
         print("ой ой дата должна быть в формате YYYY-MM-DD")
-        sys.exit(1)
+        exit(1)
 
     lines = read_lines(args.input)
     found = search_by_date(lines, args.date)
@@ -70,3 +69,4 @@ if __name__ == '__main__':
             print(line)
 
     print(f"найдено строк: {len(found)}")
+    
