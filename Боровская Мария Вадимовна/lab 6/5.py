@@ -2,7 +2,6 @@
 
 import argparse
 import re
-import sys
 
 PATTERNS = {
     'digits':  r'\d+',
@@ -25,7 +24,7 @@ def read_text(path):
             return f.read()
     except FileNotFoundError:
         print(f"не открылся файл: {path}")
-        sys.exit(1)
+        exit(1)
 
 
 def process_data(text, modes):
@@ -73,3 +72,4 @@ if __name__ == '__main__':
     print("вот итог:")
     for mode in args.modes:
         print(f"  {mode}: {len(data[mode])}")
+        
