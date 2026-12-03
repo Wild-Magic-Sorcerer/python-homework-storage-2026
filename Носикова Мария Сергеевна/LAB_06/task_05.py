@@ -2,14 +2,17 @@
 
 import argparse
 import re
-import sys
 
-DIGITS_PATTERN=r'\b\d+\b'
-PHONES_PATTERN=r'\+7\d{10}|\+7-\(\d{3}\)-\d{3}-\d{2}-\d{2}|\b\d{2}-\d{2}-\d{2}\b|\b\d{6}\b'
-DOMAINS_PATTERN=r'\b[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}\b'
-URLS_PATTERN=r'https?://[^\s]+'
 
-PATTERNS={
+DIGITS_PATTERN = r'\b\d+\b'
+
+PHONES_PATTERN = r'\+7\d{10}|\+7-\(\d{3}\)-\d{3}-\d{2}-\d{2}|\b\d{2}-\d{2}-\d{2}\b|\b\d{6}\b'
+
+DOMAINS_PATTERN = r'\b[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}\b'
+
+URLS_PATTERN = r'https?://\S+'
+
+PATTERNS = {
     'digits': DIGITS_PATTERN,
     'phones': PHONES_PATTERN,
     'domains': DOMAINS_PATTERN,
@@ -34,14 +37,13 @@ def extract_matches_from_file(input_path, compiled_patterns):
     :param input_path: Путь к входному файлу.
     :param compiled_patterns: Словарь {режим: скомпилированный паттерн}.
     :return: Словарь {режим: список совпадений}.
-    :raises SystemExit: Если файл не найден.
     """
     try:
         with open(input_path, 'r', encoding='utf-8') as file:
             content = file.read()
     except FileNotFoundError:
         print(f"Ошибка: файл '{input_path}' не найден.")
-        sys.exit(1)
+        return {}
 
     return {mode: pattern.findall(content) for mode, pattern in compiled_patterns.items()}
 
@@ -52,7 +54,7 @@ def write_results_to_output_file(results, output_path):
 
     :param results: Словарь {режим: список совпадений}.
     :param output_path: Путь к выходному файлу.
-    :raises SystemExit: При ошибке записи.
+    :raises OSError: При ошибке записи.
     """
     try:
         with open(output_path, 'w', encoding='utf-8') as file:
@@ -63,7 +65,6 @@ def write_results_to_output_file(results, output_path):
                 file.write(f'Найдено {mode}: {len(matches)}\n\n')
     except OSError as error:
         print(f"Ошибка записи в файл '{output_path}': {error}")
-        sys.exit(1)
 
 
 def display_results_in_terminal(results):
@@ -89,22 +90,25 @@ if __name__ == '__main__':
 
     parser.add_argument('input_file', type=str, help='Путь к входному файлу')
     parser.add_argument('modes', nargs='+', type=str, choices=['digits', 'phones', 'domains', 'urls'], help='Один или несколько режимов поиска')
-    parser.add_argument('--output-file', type=str, default=None, help='Путь к выходному файлу')
+    parser.add_argument('--output-file', type=str, help='Путь к выходному файлу')
 
     args = parser.parse_args()
 
     compiled_patterns = compile_patterns_for_modes(args.modes)
     results = extract_matches_from_file(args.input_file, compiled_patterns)
 
-    has_any_matches = any(len(matches) > 0 for matches in results.values())
-    if not has_any_matches:
-        print(f"Совпадения не найдены ни в одном из режимов: {', '.join(args.modes)}.")
-        sys.exit(0)
-
-    if args.output_file is not None:
-        write_results_to_output_file(results, args.output_file)
-        print(f"Результаты записаны в файл: {args.output_file}")
-        for mode, matches in results.items():
-            print(f"Найдено {mode}: {len(matches)}")
+    if not results:
+        print("Программа завершена из-за ошибки чтения файла.")
     else:
-        display_results_in_terminal(results)
+        has_any_matches = any(len(matches) > 0 for matches in results.values())
+
+        if not has_any_matches:
+            print(f"Совпадения не найдены ни в одном из режимов: {', '.join(args.modes)}.")
+        else:
+            if args.output_file:
+                write_results_to_output_file(results, args.output_file)
+                print(f"Результаты записаны в файл: {args.output_file}")
+                for mode, matches in results.items():
+                    print(f"Найдено {mode}: {len(matches)}")
+            else:
+                display_results_in_terminal(results)
