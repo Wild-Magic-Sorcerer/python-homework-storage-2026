@@ -61,8 +61,7 @@ class Transport:
         :param data: словарь с данными для нового объекта
         :return: cls object
         """
-        obj_bus = cls(data.get('speed'), data.get('capacity'))
-        return obj_bus
+        return cls(data.get('speed'), data.get('capacity'))
 
 
 class Bus(Transport):
