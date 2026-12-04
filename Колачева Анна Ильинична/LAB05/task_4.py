@@ -3,20 +3,23 @@
 
 import argparse
 
+SEPARATOR = '='
+MAXSPLIT = 1
+EXPECTED_PARTS = 2
 
 def parse_replace_arg(value):
     """
     Разбирает аргумент замены в формате OLD=NEW
     :param value: Строка вида 'OLD=NEW'
-    :return: Кортеж (old, new)
+    :return: Словарь {'old': ..., 'new': ...}
     :raises argparse.ArgumentTypeError: Если формат неверный
     """
-    parts = value.split('=', 1)
-    if len(parts) != 2:
+    parts = value.split(SEPARATOR, MAXSPLIT)
+    if len(parts) != EXPECTED_PARTS:
         raise argparse.ArgumentTypeError(
-            f"Неверный формат замены '{value}'. Ожидалось: OLD=NEW"
-        )
-    return parts[0], parts[1]
+            f"Неверный формат замены '{value}'. Ожидалось: OLD{SEPARATOR}NEW")
+    old, new = parts
+    return  {'old': old, 'new': new}
 
 
 if __name__ == '__main__':
@@ -27,7 +30,6 @@ if __name__ == '__main__':
     parser.add_argument(
         '--replace',
         type=parse_replace_arg,
-        default=None,
         help='Замена текста в формате OLD=NEW')
     
     parser.add_argument('--text_end', default=None, help='Текст для добавления в конец')
