@@ -14,8 +14,8 @@ class Transport:
         :param speed: int  
         :param capacity: int 
         """
-        self.__speed = 0            #приватные атрибуты, извне к ним не получится обратиться ( исползуются сеттеры так что проверка сразу бует происходить)
-        self.__capacity = 0
+        self._speed = 0            #приватные атрибуты, извне к ним не получится обратиться ( исползуются сеттеры так что проверка сразу бует происходить)
+        self._capacity = 0
         
         self.speed = speed
         self.capacity = capacity
