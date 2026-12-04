@@ -2,7 +2,10 @@
 
 import re
 
-from text_io import make_parser, read_text, write_lines
+if __package__:
+    from .text_io import make_parser, read_text, write_lines
+else:
+    from text_io import make_parser, read_text, write_lines
 
 
 def find_lines(text: str, word: str) -> list[str]:
