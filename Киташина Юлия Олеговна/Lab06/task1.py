@@ -2,7 +2,10 @@
 
 import re
 
-from text_io import make_parser, read_text, write_lines
+if __package__:
+    from .text_io import make_parser, read_text, write_lines
+else:
+    from text_io import make_parser, read_text, write_lines
 
 
 def find_emails(text: str) -> list[str]:
@@ -11,13 +14,18 @@ def find_emails(text: str) -> list[str]:
     :param text: Исходный текст файла
     :return: Адреса в порядке появления, включая повторы
     """
-    name_part = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
-    pattern = (
-        rf"(?<![\w.+@-]){name_part}(?:\.{name_part})*@"
-        r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+"
-        r"[A-Za-z]{2,63}(?![\w@-]|\.[\w-])"
-    )
-    return re.findall(pattern, text)
+    signs = re.escape("!#$%&'*+-/=?^`{|}~")
+    pattern = rf"[\w.{signs}@]+@[\w.@-]+"
+    domain_pattern = r"(?:\b[a-z0-9-]+\b\.)+[a-z]{2,63}"
+    emails = []
+    for address in re.findall(pattern, text):
+        address = address.rstrip(".")
+        name, domain = address.split("@", 1)
+        if not name.isascii() or not all(name.split(".")):
+            continue
+        if re.fullmatch(domain_pattern, domain, re.IGNORECASE | re.ASCII):
+            emails.append(address)
+    return emails
 
 
 if __name__ == "__main__":
