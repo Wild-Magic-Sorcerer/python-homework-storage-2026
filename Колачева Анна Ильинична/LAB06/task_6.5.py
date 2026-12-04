@@ -42,7 +42,7 @@ if __name__ == '__main__':
 
     parser.add_argument(
         'target', 
-        choices=['digits', 'phones', 'domains', 'urls'], 
+        choices=('digits', 'phones', 'domains', 'urls') 
         help='Режим поиска')
     
     parser.add_argument('--output_file', default=None, help='Файл для сохранения результатов')
