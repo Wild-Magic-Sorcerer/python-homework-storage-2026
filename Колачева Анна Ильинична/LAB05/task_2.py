@@ -36,7 +36,7 @@ if __name__ == '__main__':
     parser.add_argument('y', type=float, help='Второе число')
     parser.add_argument(
         '--arithmetic', 
-        choices=['add', 'sub', 'mul', 'div'], 
+        choices=('add', 'sub', 'mul', 'div'), 
         default=None,
         help='Арифметическая операция')
     
