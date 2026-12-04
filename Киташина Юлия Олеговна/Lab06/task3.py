@@ -3,7 +3,10 @@
 import re
 from datetime import date
 
-from text_io import make_parser, read_text, write_lines
+if __package__:
+    from .text_io import make_parser, read_text, write_lines
+else:
+    from text_io import make_parser, read_text, write_lines
 
 
 def find_dated_lines(text: str, day: str) -> list[str]:
