@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
 import argparse
 import string
-from secrets import randbelow
 
 MIN_PASSWORD_LENGTH = 8
 MAX_PASSWORD_LENGTH = 64
 
+_next_position = 0
+
 
 def generate_password(length: int, alphabet: str) -> str:
-    """Выбирает случайные символы для одного пароля.
+    """Собирает учебный пароль по хешам порядковых номеров символов.
 
     :param length: Длина пароля
     :param alphabet: Разрешённые символы
     :return: Сгенерированный пароль
     """
+    global _next_position
     password = ""
     for _ in range(length):
-        index = randbelow(len(alphabet))
+        index = hash(str(_next_position)) % len(alphabet)
         password += alphabet[index]
+        _next_position += 1
     return password
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Генератор паролей.")
+    parser = argparse.ArgumentParser(description="Учебный генератор паролей для ЛР5.")
     parser.add_argument("--length", type=int, required=True, help="длина")
     parser.add_argument("--count", type=int, default=1, help="количество")
     parser.add_argument("--no-digits", action="store_true", help="без цифр")
