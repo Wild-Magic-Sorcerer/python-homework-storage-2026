@@ -1,7 +1,6 @@
 """Общие аргументы и работа с текстовыми файлами для заданий ЛР6."""
 
 import argparse
-import sys
 
 
 def make_parser(
@@ -27,7 +26,8 @@ def read_text(filename: str | None) -> str:
     """
     try:
         if filename is None:
-            return sys.stdin.read()
+            with open(0, encoding="utf-8", closefd=False) as source:
+                return source.read()
         with open(filename, encoding="utf-8") as source:
             return source.read()
     except FileNotFoundError:
@@ -53,3 +53,7 @@ def write_lines(lines: list[str], filename: str | None) -> None:
                     print(line, file=result)
     except (OSError, UnicodeError) as error:
         raise SystemExit(f"Не удалось записать результат: {error}")
+
+
+if __name__ == "__main__":
+    pass
