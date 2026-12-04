@@ -23,6 +23,7 @@ class Transport:
     @property
     def speed(self):
         return self.__speed
+    
     @speed.setter
     def speed(self, value):
         if value < 0:
