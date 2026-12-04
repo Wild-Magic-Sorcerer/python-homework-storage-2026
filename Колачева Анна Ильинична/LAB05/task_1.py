@@ -53,7 +53,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--age",
         type=validate_age,
-        default=None,
         help="Возраст пользователя (целое число от 0 до 120)")
     
     parser.add_argument(
@@ -62,5 +61,6 @@ if __name__ == "__main__":
         help="Использовать вежливое приветствие ('Уважаемый(ая)')")
     
     args = parser.parse_args()
-    
-    print(create_greeting(args.name, args.age, args.greeting))
+
+    greeting = create_greeting(args.name, args.age, args.greeting)
+    print(greeting)
