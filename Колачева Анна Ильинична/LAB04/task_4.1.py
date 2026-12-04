@@ -21,23 +21,42 @@ class Transport:
         self.capacity = capacity
 
     @property
+    """
+    Возвращает скорость транспорта.
+    :return: int — текущая скорость.
+    """
     def speed(self):
-        return self.__speed
+        return self._speed
     
     @speed.setter
+    """
+    Устанавливает скорость транспорта.
+    :param value: int — значение скорости (неотрицательное).
+    :raises ValueError: если скорость отрицательная.
+    """
     def speed(self, value):
         if value < 0:
            raise ValueError('В нашей вселенной отрицательной скорости е бывает!')
-        self.__speed = value
+        self._speed = value
         
     @property
+    """
+    Возвращает вместимость транспорта.
+    :return: int — текущая вместимость.
+    """
     def capacity(self):
         return self.__capacity
+        
     @capacity.setter
+    """
+    Устанавливает вместимость транспорта.
+    :param value: int — значение вместимости (неотрицательное).
+    :raises ValueError: если вместимость отрицательная.
+    """
     def capacity(self, value):
         if value < 0:
             raise ValueError('С призраками что ли едешь?')
-        self.__capacity = value
+        self._capacity = value
 
     def __str__(self):
         """
@@ -68,13 +87,13 @@ class Bus(Transport):
     """
     Класс автобуса наследуемый от Transport
     """
-    def __init__(self, speed, capacity, marshr = None):
+    def __init__(self, speed, capacity, marshrut=None):
         """
         Базовый конструктор
         """
         super().__init__(speed, capacity)
-        self._marshr = []
-        self.marshrut = if marshr is not None else []
+        if marshrut is not None:
+            self.marshrut = tuple(marshrut)
         
     
     def make_marshrut(self, *items):
@@ -82,24 +101,37 @@ class Bus(Transport):
         Метод позволяющий создавать маршрут автобуса из списка
         """   
         if items:
-            self._marshr = list(items)
+            self._marshrut = items
         else:
-            self._marshr = []
+            self._marshr = ()
 
     @property
+    """
+    Возвращает маршрут автобуса.
+    :return: tuple — кортеж с названиями остановок.
+    """
     def marshrut(self):
         return self._marshr
+        
     @marshrut.setter
+    """
+    Устанавливает новый маршрут автобуса.
+    :param value: tuple — кортеж с названиями остановок.
+    :raises TypeError: если значение не является кортежем.
+    """
     def marshrut(self, value):
         """
         Устанавка нового маршрута
         """
-        if type(value) is list:
-            self._marshr = value
-        else:
-            raise TypeError("Маршрут должен быть списком")
+        if type(value) is not tuple:
+            raise TypeError("Маршрут должен быть кортежем")
+        self._marshrut = value
 
     def transport_type(self):
+        """
+        Возвращает тип транспорта.
+        :return: str — название типа ('Автобус').
+        """
         return "Автобус"    
 
 class Truck(Transport):
@@ -109,7 +141,6 @@ class Truck(Transport):
     
     def __init__(self, speed, capacity, load_capacity):
         super().__init__(speed, capacity)
-        self._load_capacity = 0
         self._load_capacity = load_capacity
 
     def calculate_cost(self, distance):
@@ -128,15 +159,26 @@ class Taxi(Transport):
     
     def __init__(self, speed, capacity, tarif):
         super().__init__(speed, capacity)
-        self._tarif = 0
         self.tarif = tarif
 
     @property
     def tarif(self):
+        """
+        Возвращает тариф такси.
+        :return: int/float — тариф за километр.
+        """
         return self._tarif
 
     @tarif.setter
     def tarif(self, value):
+        """
+        Устанавливает тариф такси.
+        :param value: int/float — тариф (неотрицательный).
+        :raises TypeError: если значение не число.
+        :raises ValueError: если тариф отрицательный.
+        """
+        if type(value) != int and type(value) != float:
+            raise TypeError('Тариф должен быть числом!')
         if value < 0:
             raise ValueError('Тариф не может быть отрицательным!')
         self._tarif = value
@@ -149,6 +191,7 @@ class Taxi(Transport):
         if distance < 0:
             raise ValueError('Расстояние не может быть отрицательным!')
         return distance * self.tarif
+        
     @classmethod
     def from_dict(cls, data):
         """
@@ -165,7 +208,7 @@ class Taxi(Transport):
 if __name__ == "__main__":
 
     # 1. Создание через конструктор
-    bus = Bus(60, 50, ["Центр", "Вокзал", "Порт"])
+    bus = Bus(60, 50, ("Центр", "Вокзал", "Порт"))
     truck = Truck(80, 2, 5)
     taxi = Taxi(90, 4, 25)
 
