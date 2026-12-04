@@ -37,7 +37,6 @@ if __name__ == '__main__':
     parser.add_argument(
         '--arithmetic', 
         choices=('add', 'sub', 'mul', 'div'), 
-        default=None,
         help='Арифметическая операция')
     
     parser.add_argument(
@@ -49,7 +48,6 @@ if __name__ == '__main__':
     parser.add_argument(
         '--history', 
         type=str, 
-        default=None, 
         help='Файл для сохранения истории результатов')
 
     args = parser.parse_args()
