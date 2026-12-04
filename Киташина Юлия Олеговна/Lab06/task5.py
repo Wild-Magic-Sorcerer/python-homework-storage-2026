@@ -2,20 +2,27 @@
 
 import re
 
-from text_io import make_parser, read_text, write_lines
+if __package__:
+    from .text_io import make_parser, read_text, write_lines
+else:
+    from text_io import make_parser, read_text, write_lines
 
-DOMAIN_LABEL = r"[A-Za-zА-Яа-яЁё0-9](?:[A-Za-zА-Яа-яЁё0-9-]{0,61}[A-Za-zА-Яа-яЁё0-9])?"
-DOMAIN_ZONE = r"(?:[A-Za-zА-Яа-яЁё]{2,63}|xn--[a-z0-9-]*[a-z0-9])"
+DOMAIN_LABEL = r"\b[a-zа-яё0-9-]{1,63}\b"
+DOMAIN_ZONE = r"(?:[a-zа-яё]{2,63}|xn--[a-z0-9-]+\b)"
 PATTERNS = {
     "digits": r"(?:(?<!\w)[+-])?[0-9]+(?:[.,][0-9]+)?",
     "phones": (
-        r"(?<![\w+-])(?:\+7[0-9]{10}|\+7-\([0-9]{3}\)-[0-9]{3}-[0-9]{2}-[0-9]{2}"
-        r"|[0-9]{2}-[0-9]{2}-[0-9]{2}|[0-9]{6})(?![\w-])"
+        r"(?<![\w+-])(?:"
+        r"\+7[0-9]{10}|"
+        r"\+7-\([0-9]{3}\)-[0-9]{3}-[0-9]{2}-[0-9]{2}|"
+        r"[0-9]{2}-[0-9]{2}-[0-9]{2}|"
+        r"[0-9]{6})(?![\w-])"
     ),
     "domains": rf"(?<![\w.-])(?:{DOMAIN_LABEL}\.)+{DOMAIN_ZONE}(?![\w-]|\.[\w-])",
     "urls": (
-        r"""\bhttps?://(?:\[[0-9a-f:]+\]|[\w-]+(?:\.[\w-]+)*)"""
-        r"""(?::[0-9]+)?(?:[/?#][^\s<>"'«»]*)?"""
+        r"\bhttps?://(?:[\w-][\w.-]*|\[[0-9a-f:]+\])"
+        r"(?::[0-9]+)?"
+        r"""(?:[/?#][^\s<>"'«»]*)?"""
     ),
 }
 
