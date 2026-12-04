@@ -2,7 +2,9 @@
 
 
 import argparse
-
+SORT_ASC = 'asc'
+SORT_DESC = 'desc'
+SORT_NONE = 'none'
 
 def process_strings(strings, min_len=0, unique=False, sort_way='none'):
     """
@@ -21,9 +23,9 @@ def process_strings(strings, min_len=0, unique=False, sort_way='none'):
     if unique:
         result = list(dict.fromkeys(result))
     
-    if sort_way == 'asc':
+    if sort_way == SORT_ASC:
         result = sorted(result)
-    elif sort_way == 'desc':
+    elif sort_way == SORT_DESC:
         result = sorted(result, reverse=True)
     
     return result
@@ -55,8 +57,7 @@ if __name__ == '__main__':
     )
     parser.add_argument(
         '--sort', 
-        choices=['asc', 'desc', 'none'], 
-        default='none', 
+        choices=(SORT_ASC, SORT_DESC, SORT_NONE),  
         help='Направление сортировки'
     )
 
