@@ -2,7 +2,10 @@
 
 import re
 
-from text_io import make_parser, read_text, write_lines
+if __package__:
+    from .text_io import make_parser, read_text, write_lines
+else:
+    from text_io import make_parser, read_text, write_lines
 
 if __name__ == "__main__":
     parser = make_parser("Найти совпадения с регулярным выражением.")
