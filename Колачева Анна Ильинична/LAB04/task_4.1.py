@@ -14,46 +14,46 @@ class Transport:
         :param speed: int  
         :param capacity: int 
         """
-        self._speed = 0            #приватные атрибуты, извне к ним не получится обратиться ( исползуются сеттеры так что проверка сразу бует происходить)
+        self._speed = 0            
         self._capacity = 0
         
         self.speed = speed
         self.capacity = capacity
 
     @property
-    """
-    Возвращает скорость транспорта.
-    :return: int — текущая скорость.
-    """
     def speed(self):
+        """
+        Возвращает скорость транспорта.
+        :return: int — текущая скорость.
+        """
         return self._speed
     
     @speed.setter
-    """
-    Устанавливает скорость транспорта.
-    :param value: int — значение скорости (неотрицательное).
-    :raises ValueError: если скорость отрицательная.
-    """
     def speed(self, value):
+        """
+        Устанавливает скорость транспорта.
+        :param value: int — значение скорости (неотрицательное).
+        :raises ValueError: если скорость отрицательная.
+        """
         if value < 0:
-           raise ValueError('В нашей вселенной отрицательной скорости е бывает!')
+           raise ValueError('В нашей вселенной отрицательной скорости не бывает!')
         self._speed = value
         
     @property
-    """
-    Возвращает вместимость транспорта.
-    :return: int — текущая вместимость.
-    """
     def capacity(self):
-        return self.__capacity
+        """
+        Возвращает вместимость транспорта.
+        :return: int — текущая вместимость.
+        """
+        return self._capacity
         
     @capacity.setter
-    """
-    Устанавливает вместимость транспорта.
-    :param value: int — значение вместимости (неотрицательное).
-    :raises ValueError: если вместимость отрицательная.
-    """
     def capacity(self, value):
+        """
+        Устанавливает вместимость транспорта.
+        :param value: int — значение вместимости (неотрицательное).
+        :raises ValueError: если вместимость отрицательная.
+        """
         if value < 0:
             raise ValueError('С призраками что ли едешь?')
         self._capacity = value
@@ -93,7 +93,7 @@ class Bus(Transport):
         """
         super().__init__(speed, capacity)
         if marshrut is not None:
-            self.marshrut = tuple(marshrut)
+            self._marshr = tuple(marshrut)
         
     
     def make_marshrut(self, *items):
@@ -101,24 +101,19 @@ class Bus(Transport):
         Метод позволяющий создавать маршрут автобуса из списка
         """   
         if items:
-            self._marshrut = items
+            self._marshr = items
         else:
             self._marshr = ()
 
     @property
-    """
-    Возвращает маршрут автобуса.
-    :return: tuple — кортеж с названиями остановок.
-    """
     def marshrut(self):
+        """
+        Возвращает маршрут автобуса.
+        :return: tuple — кортеж с названиями остановок.
+        """
         return self._marshr
         
     @marshrut.setter
-    """
-    Устанавливает новый маршрут автобуса.
-    :param value: tuple — кортеж с названиями остановок.
-    :raises TypeError: если значение не является кортежем.
-    """
     def marshrut(self, value):
         """
         Устанавка нового маршрута
