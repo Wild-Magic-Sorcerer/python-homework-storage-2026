@@ -2,50 +2,71 @@
 
 import math
 
+ZERO_BALANCE = 0
+MAX_WITHDRAW_PERCENT = 0.5
+TEST_DEPOSIT_AMOUNT = 10000
 
 class BankAccount:
-    """
-    Основной класс банковского счёта
-    """
+    """Основной класс банковского счёта."""
 
-    def __init__(self, owner, balance=0):
+    def __init__(self, owner: str, balance: float = ZERO_BALANCE) -> None:
         """
-        Конструктор банковского счёта
+        Конструктор банковского счёта.
 
-        :param owner: владелец счёта
-        :param balance: начальный баланс
+        :param owner: str — владелец счёта.
+        :param balance: float — начальный баланс (по умолчанию 0).
+        :raises ValueError: если имя владельца некорректно.
         """
-        self.__owner = owner
-        self.__balance = 0
-        self.__history = []
+        self._owner = ""
+        self._balance = ZERO_BALANCE
+        self._history = []
 
-        if not isinstance(owner, str) or not owner.strip():
+        if type(owner) is not str or not owner.strip():
             raise ValueError("Что за инопланетянин?")
 
-        self.__owner = owner.strip()
-        self.__balance = self._check_money(balance, allow_zero=True)
+        self._owner = owner.strip()
+        self._balance = self._check_money(balance, allow_zero=True)
 
     @property
-    def owner(self):
-        return self.__owner
+    def owner(self) -> str:
+        """
+        Возвращает владельца счёта.
+
+        :return: str — имя владельца.
+        """
+        return self._owner
 
     @property
-    def balance(self):
-        return self.__balance
+    def balance(self) -> float:
+        """
+        Возвращает текущий баланс.
+
+        :return: float — сумма на счёте.
+        """
+        return self._balance
 
     @property
-    def history(self):
+    def history(self) -> list:
+        """
+        Возвращает копию истории операций.
+
+        :return: list[dict] — список транзакций.
+        """
         return self.get_history()
 
     @staticmethod
-    def _check_money(value, allow_zero=False):
+    def _check_money(value: float, allow_zero: bool = False) -> float:
         """
-        Проверяет корректность денежной суммы
+        Проверяет корректность денежной суммы.
 
-        :param value: денежная сумма
-        :return: проверенная сумма
+        :param value: float — проверяемая сумма.
+        :param allow_zero: bool — разрешать ли ноль.
+        :return: float — проверенная сумма.
+        :raises TypeError: если значение не число.
+        :raises ValueError: если сумма некорректна.
         """
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
+
+        if type(value) is bool or type(value) not in (int, float):
             raise TypeError("Сумма должна быть числом!")
 
         if not math.isfinite(value):
@@ -54,69 +75,78 @@ class BankAccount:
         if value < 0 or (not allow_zero and value == 0):
             raise ValueError("Сумма должна быть положительной!")
 
-        return value
+        return float(value)
 
     @classmethod
-    def create_account(cls, owner, balance=0):
+    def create_account(cls, owner: str, balance: float = ZERO_BALANCE) -> 'BankAccount':
         """
-        Создаёт новый банковский счёт
+        Создаёт новый банковский счёт.
 
-        :param owner: владелец счёта
-        :param balance: начальный баланс
-        :return: новый объект банковского счёта
+        :param owner: str — владелец счёта.
+        :param balance: float — начальный баланс.
+        :return: BankAccount — новый объект счёта.
         """
         return cls(owner, balance)
 
-    def get_history(self):
+    def get_history(self) -> list:
         """
-        Возвращает копию истории операций
+        Возвращает глубокую копию истории операций.
 
-        :return: список транзакций
+        :return: list[dict] — список транзакций.
         """
-        return [transaction.copy() for transaction in self.__history]
+        return [transaction.copy() for transaction in self._history]
 
-    def _save_transaction(self, operation, amount):
+    def _save_transaction(self, operation: str, amount: float) -> None:
         """
-        Записывает операцию в историю
+        Записывает операцию в историю.
+
+        :param operation: str — название операции.
+        :param amount: float — сумма операции.
         """
-        self.__history.append({
+        self._history.append({
             "operation": operation,
             "amount": amount,
-            "balance_after": self.__balance
+            "balance_after": self._balance
         })
 
-    def _increase_balance(self, amount, operation):
+    def _increase_balance(self, amount: float, operation: str) -> None:
         """
-        Увеличивает баланс и записывает операцию
+        Увеличивает баланс и записывает операцию.
+
+        :param amount: float — сумма пополнения.
+        :param operation: str — название операции.
         """
-        self.__balance += amount
+        self._balance += amount
         self._save_transaction(operation, amount)
 
-    def _decrease_balance(self, amount, operation):
+    def _decrease_balance(self, amount: float, operation: str) -> None:
         """
-        Уменьшает баланс и записывает операцию
+        Уменьшает баланс и записывает операцию.
+
+        :param amount: float — сумма списания.
+        :param operation: str — название операции.
         """
-        self.__balance -= amount
+        self._balance -= amount
         self._save_transaction(operation, amount)
 
-    def deposit(self, amount):
+    def deposit(self, amount: float) -> float:
         """
-        Пополняет банковский счёт
+        Пополняет банковский счёт.
 
-        :param amount: сумма пополнения
-        :return: новый баланс
+        :param amount: float — сумма пополнения.
+        :return: float — новый баланс.
         """
         amount = self._check_money(amount)
-
         self._increase_balance(amount, "Пополнение")
         return self.balance
 
-    def withdraw(self, amount):
+    def withdraw(self, amount: float) -> float:
         """
-        Снимает деньги с банковского счёта
+        Снимает деньги с банковского счёта.
 
-        :param amount: сумма снятия
-        :return: новый баланс
+        :param amount: float — сумма снятия.
+        :return: float — новый баланс.
+        :raises ValueError: если недостаточно средств.
         """
         amount = self._check_money(amount)
 
@@ -128,36 +158,45 @@ class BankAccount:
 
 
 class SavingsAccount(BankAccount):
-    """
-    Класс сберегательного счёта
-    """
+    """Класс сберегательного счёта."""
 
-    def __init__(self, owner, balance=0, interest_rate=0):
+    def __init__(self, owner: str, balance: float = ZERO_BALANCE, interest_rate: float = ZERO_BALANCE) -> None:
         """
-        Конструктор сберегательного счёта
+        Конструктор сберегательного счёта.
+
+        :param owner: str — владелец счёта.
+        :param balance: float — начальный баланс.
+        :param interest_rate: float — процентная ставка.
         """
         super().__init__(owner, balance)
-
-        self.__interest_rate = self._check_money(
-            interest_rate, allow_zero=True
-        )
+        self._interest_rate = self._check_money(interest_rate, allow_zero=True)
 
     @property
-    def interest_rate(self):
-        return self.__interest_rate
+    def interest_rate(self) -> float:
+        """
+        Возвращает процентную ставку.
+
+        :return: float — текущая ставка.
+        """
+        return self._interest_rate
 
     @classmethod
-    def create_account(cls, owner, balance=0, interest_rate=0):
+    def create_account(cls, owner: str, balance: float = ZERO_BALANCE, interest_rate: float = ZERO_BALANCE) -> 'SavingsAccount':
         """
-        Создаёт новый сберегательный счёт
+        Создаёт новый сберегательный счёт.
+
+        :param owner: str — владелец счёта.
+        :param balance: float — начальный баланс.
+        :param interest_rate: float — процентная ставка.
+        :return: SavingsAccount — новый объект счёта.
         """
         return cls(owner, balance, interest_rate)
 
-    def add_interest(self):
+    def add_interest(self) -> float:
         """
-        Начисляет проценты на текущий баланс
+        Начисляет проценты на текущий баланс.
 
-        :return: размер начисленных процентов
+        :return: float — размер начисленных процентов.
         """
         interest = self.balance * self.interest_rate / 100
 
@@ -166,26 +205,26 @@ class SavingsAccount(BankAccount):
 
         return interest
 
-    def withdraw(self, amount):
+    def withdraw(self, amount: float) -> float:
         """
         Снимает деньги, но не более 50% баланса.
 
-        :param amount: сумма снятия
-        :return: новый баланс
+        :param amount: float — сумма снятия.
+        :return: float — новый баланс.
+        :raises ValueError: если превышен лимит снятия.
         """
         amount = self._check_money(amount)
 
         if amount > self.balance:
             raise ValueError("Недостаточно средств на счёте!")
 
-        if amount > self.balance * 0.5:
+        if amount > self.balance * MAX_WITHDRAW_PERCENT:
             raise ValueError("Нельзя снять более 50% баланса!")
 
         return super().withdraw(amount)
 
 
 if __name__ == "__main__":
-
     # 1 Создание банковского счёта
     account = BankAccount.create_account("Анна", 1000)
 
@@ -209,7 +248,7 @@ if __name__ == "__main__":
 
     # 5 Попытка изменить баланс напрямую
     try:
-        account.balance = 10000
+        account.balance = TEST_DEPOSIT_AMOUNT
     except AttributeError:
         print("Баланс нельзя изменить напрямую!")
 
