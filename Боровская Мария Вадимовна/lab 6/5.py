@@ -44,7 +44,7 @@ def process_data(text, modes):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="поиск данных по режимам")
     parser.add_argument("modes", nargs="+",
-                        choices=['digits', 'phones', 'domains', 'urls'],
+                        choices=('digits', 'phones', 'domains', 'urls'),
                         help="режимы поиска")
     parser.add_argument("-o", "--output", help="куда записать результат")
     parser.add_argument("-i", "--input", required=True, help="откуда читать")
