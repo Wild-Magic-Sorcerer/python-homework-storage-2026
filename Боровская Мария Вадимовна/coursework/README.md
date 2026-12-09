@@ -4,4 +4,4 @@
 Группа: 4750601/50001
 
 Ссылка на репозиторий с курсовой работой:
-https://github.com/mashgrad/recipes_coursework
+https://github.com/mashgrad/recipes_package
