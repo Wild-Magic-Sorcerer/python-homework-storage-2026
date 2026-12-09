@@ -3,13 +3,10 @@
 import argparse
 import re
 
-PATTERNS = {
-    'digits':  r'\d+',
-    'phones':  r'\+7\d{10}|\+7-\(\d{3}\)-\d{3}-\d{2}-\d{2}|\d{2}-\d{2}-\d{2}|\d{6}',
-    'domains': r'[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+',
-    'urls':    r'https?://\S+',
-}
-
+PATTERNS = {'digits': r'\b\d+\b',
+            'phones': r'(\+7\d{10}|\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}|\b\d{2}-\d{2}-\d{2}\b|\b\d{6}\b)',
+            'domains': r'\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b',
+            'urls': r'https?://\S+'}
 
 def read_text(path):
     """
