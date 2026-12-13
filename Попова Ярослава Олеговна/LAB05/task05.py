@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
+
 import argparse
 import random
 import string
 
 MIN_LENGTH = 8
 MAX_LENGTH = 64
-FILE_WRITE_MODE = 'w'
 
 def generate_passwords(length: int, count: int, no_digits: bool, no_specials: bool) -> list[str]:
     """
     Генерирует список случайных паролей по заданным правилам.
 
-    length: длина каждого пароля
-    count: количество паролей для генерации
-    no_digits: флаг исключения цифр
-    no_specials: флаг исключения специальных символов
-    return: список сгенерированных паролей
+    :param length: длина каждого пароля
+    :param count: количество паролей для генерации
+    :param no_digits: флаг исключения цифр
+    :param no_specials: флаг исключения специальных символов
+    :return: список сгенерированных паролей
     """
     pool = string.ascii_letters
 
@@ -57,7 +57,7 @@ if __name__ == '__main__':
             print(p)
 
         if args.file:
-            with open(args.file, FILE_WRITE_MODE) as file:
+            with open(args.file, 'w', encoding='utf-8') as file:
                 for p in result_passwords:
                     file.write(f"{p}\n")
             print(f"\nПароли успешно сохранены в файл: {args.file}")

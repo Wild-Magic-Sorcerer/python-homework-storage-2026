@@ -1,32 +1,34 @@
 #!/usr/bin/env python3
 import argparse
 
-ALLOWED_OPERATIONS = ["add", "sub", "mul", "div"]
-FILE_APPEND_MODE = 'a'
+ALLOWED_OPERATIONS = ("add", "sub", "mul", "div")
 
 def calculate(x: float, y: float, operation: str = None, precision: int = None) -> str:
     """
     Выполняет математическую операцию над двумя числами.
 
-    x: первое позиционное число
-    y: второе позиционное число
-    operation: тип математической операции
-    precision: количество знаков после запятой для форматирования
-    return: строка с результатом вычисления или просто два числа
+    :param x: первое позиционное число
+    :param y: второе позиционное число
+    :param operation: тип математической операции
+    :param precision: количество знаков после запятой для форматирования
+    :return: строка с результатом вычисления или просто два числа
     """
     if operation is None:
         return f"Числа: {x}, {y}"
 
-    if operation == "add":
-        res = x + y
-    elif operation == "sub":
-        res = x - y
-    elif operation == "mul":
-        res = x * y
-    elif operation == "div":
-        if y == 0:
-            raise ValueError("Ошибка: Деление на ноль!")
-        res = x / y
+    match operation:
+        case "add":
+            res = x + y
+        case "sub":
+            res = x - y
+        case "mul":
+            res = x * y
+        case "div":
+            if y == 0:
+                raise ValueError("Ошибка: Деление на ноль!")
+            res = x / y
+        case _:
+            raise ValueError(f"Ошибка: Неизвестная операция '{operation}'.")
 
     if precision is not None:
         return f"{res:.{precision}f}"
@@ -49,7 +51,7 @@ if __name__ == '__main__':
         print(f"Результат: {result_str}")
 
         if args.file:
-            with open(args.file, FILE_APPEND_MODE) as file:
+            with open(args.file, 'a', encoding='utf-8') as file:
                 file.write(f"{result_str}\n")
             print(f"Результат успешно дописан в файл {args.file}")
 

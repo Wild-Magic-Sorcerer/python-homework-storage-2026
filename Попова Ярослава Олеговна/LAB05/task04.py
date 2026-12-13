@@ -2,19 +2,16 @@
 import argparse
 import re
 
-READ_MODE = 'r'
-WRITE_OVERWRITE_MODE = 'w'
-WRITE_SAFE_MODE = 'x'
 ERROR_EXIT_CODE = 2
 
 def process_file_content(text: str, replace_rule: str = None, footer: str = None) -> tuple[str, int]:
     """
     Обрабатывает текст: выполняет замену строк и добавляет подвал.
 
-    text: исходный текст из файла
-    replace_rule: правило замены в формате OLD=NEW
-    footer: текст для добавления в конец файла
-    return: кортеж из обработанного текста и количества выполненных замен
+    :param text: исходный текст из файла
+    :param replace_rule: правило замены в формате OLD=NEW
+    :param footer: текст для добавления в конец файла
+    :return: кортеж из обработанного текста и количества выполненных замен
     """
     replacements_count = 0
 
@@ -27,7 +24,6 @@ def process_file_content(text: str, replace_rule: str = None, footer: str = None
         text += f"\n{footer}"
 
     return text, replacements_count
-
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Утилита для копирования и изменения файлов.")
@@ -42,17 +38,15 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     try:
-        with open(args.input, READ_MODE, encoding='utf-8') as in_file:
+        with open(args.input, 'r', encoding='utf-8') as in_file:
             content = in_file.read()
     except FileNotFoundError:
         parser.error(f"Входной файл '{args.input}' не найден.")
 
     processed_content, count = process_file_content(content, args.replace, args.append_footer)
 
-    out_mode = WRITE_OVERWRITE_MODE if args.overwrite else WRITE_SAFE_MODE
-
     try:
-        with open(args.output, out_mode, encoding='utf-8') as out_file:
+        with open(args.output, 'w' if args.overwrite else 'x', encoding='utf-8') as out_file:
             out_file.write(processed_content)
     except FileExistsError:
         parser.error(f"Выходной файл '{args.output}' уже существует. Используйте --overwrite.")

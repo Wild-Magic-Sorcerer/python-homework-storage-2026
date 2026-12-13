@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 import argparse
 
-SORT_CHOICES = ["asc", "desc", "none"]
+SORT_CHOICES = ("asc", "desc", "none")
 ERROR_EXIT_CODE = 2
 
 def process_strings(strings: list[str], unique: bool, min_len: int, sort_type: str) -> list[str]:
     """
     Обрабатывает список строк: фильтрует по уникальности, длине и сортирует.
 
-    strings: исходный список строк
-    unique: флаг для удаления дубликатов
-    min_len: минимальная допустимая длина строки
-    sort_type: тип сортировки
-    return: обработанный список строк
+    :param strings: исходный список строк
+    :param unique: флаг для удаления дубликатов
+    :param min_len: минимальная допустимая длина строки
+    :param sort_type: тип сортировки
+    :return: обработанный список строк
     """
     if unique:
         strings = list(set(strings))
@@ -44,7 +44,8 @@ if __name__ == '__main__':
     result_strings = process_strings(args.strings, args.unique, args.min_len, args.sort)
 
     if args.count:
-        print(len(result_strings))
+        length_of_results = len(result_strings)
+        print(length_of_results)
     else:
         for line in result_strings:
             print(line)

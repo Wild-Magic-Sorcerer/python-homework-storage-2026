@@ -9,10 +9,10 @@ def create_greeting(name: str, age: int = None, greet: bool = False) -> str:
     """
     Формирует строку приветствия на основе переданных данных.
 
-    name: имя пользователя
-    age: возраст пользователя
-    greet: флаг для добавления официального приветствия
-    return: готовая строка для вывода на экран
+    :param name: имя пользователя
+    :param age: возраст пользователя
+    :param greet: флаг для добавления официального приветствия
+    :return: готовая строка для вывода на экран
     """
     words = []
 
@@ -25,7 +25,6 @@ def create_greeting(name: str, age: int = None, greet: bool = False) -> str:
         words.append(f"(возраст: {age})")
 
     return " ".join(words)
-
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Скрипт приветствия пользователя.")
