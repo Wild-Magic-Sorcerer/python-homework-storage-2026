@@ -22,3 +22,7 @@ if __name__ == '__main__':
         case 2:
             b: float = (args.c ** 2 - args.a ** 2) ** 0.5
             print(f'Второй катет: {b:.2f}')
+            
+        case _:
+            print('Неверный режим')
+            
