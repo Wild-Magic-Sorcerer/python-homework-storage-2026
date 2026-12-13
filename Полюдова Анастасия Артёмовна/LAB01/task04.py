@@ -20,6 +20,10 @@ SPELLS: dict[str, str] = {
 def encode(text: str):
     """
     Функция, которая преобразует названия заклинаний в числовую последовательность.
+
+    :param text: Строка с названиями заклинаний.
+    
+    :return: Строка с числовой последовательностью. 
     """
     result: list[str] = []
 
@@ -35,13 +39,17 @@ def encode(text: str):
 def decode(text: str):
     """
     Функция, которая преобразует числовую последовательность в названия заклинаний.
+
+    :param text: Строка с числовой последовательностью.
+    
+    :return: Строка с названиями заклинаний.
     """
     result: list[str] = []
 
     reverse_spells: dict[str, str] = {
         code: skill for skill, code in SPELLS.items()}
 
-    for number in text.split(STANDARD_DELIMITER):
+    for number in text.split(STANDARD_DELIMITED):
         if number in reverse_spells:
             result.append(reverse_spells[number])
         else:
