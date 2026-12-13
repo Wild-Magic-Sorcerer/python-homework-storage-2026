@@ -7,6 +7,8 @@ STANDARD_DELIMITED: str = ' '
 def function(value: list[int]):
     """
     Функция, проверяющая все ли числа различны.
+    
+    :param value: Список целых чисел.
     """
     return len(value) == len(set(value))
 
@@ -14,6 +16,10 @@ def function(value: list[int]):
 def same(value: list[int]):
     """
     Функция, которая возвращает список повторяющихся чисел.
+    
+    :param value: Список целых чисел.
+    
+    :return: Список чисел, встречающихся более одного раза.
     """
     return [number for number in set(value) if value.count(number) > 1]
 
